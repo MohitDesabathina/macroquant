@@ -27,3 +27,6 @@ def forward(x, *, explain=False):
         return np.array(scores),ll,np.array(audit)
     return np.array(scores),ll
 
+def read():
+    return pd.read_csv(Path(__file__).parent/'data.csv')
+
