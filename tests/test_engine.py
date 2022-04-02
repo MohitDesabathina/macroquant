@@ -15,3 +15,16 @@ def test_attribution():
     with pytest.raises(ValueError):
         replay(d)
 
+def test_reference():
+    m=GaussianHMM(n_components=2,covariance_type='diag',init_params='')
+    m.startprob_=prior
+    m.transmat_=transition
+    m.means_=means
+    m.covars_=variances
+    r=replay(read())
+    x=np.column_stack([r.unemployment.diff().fillna(0),r.slope])
+    post,ll=forward(x)
+    for i in range(1,len(x)+1):
+        assert np.allclose(post[i-1],m.predict_proba(x[:i])[-1])
+    assert ll==pytest.approx(m.score(x))
+
