@@ -28,3 +28,15 @@ def test_reference():
         assert np.allclose(post[i-1],m.predict_proba(x[:i])[-1])
     assert ll==pytest.approx(m.score(x))
 
+def test_vintage():
+    d=read()
+    a=replay(d,4)
+    assert pd.isna(replay(d,3).advance.iloc[-1])
+    assert a.advance.iloc[2]==-4.8
+    d.loc[len(d)]=['u','2020-03','2020-05-11',5.0]
+    d.loc[d.released>'2020-05-10','value']*=1.1
+    pd.testing.assert_frame_equal(replay(d,4),a)
+    assert np.allclose(replay(d).stress[:4],a.stress)
+    d.loc[len(d)]=['u','2020-03','2020-04-08',7.]
+    assert replay(d,4).unemployment.iloc[2]==7.
+
