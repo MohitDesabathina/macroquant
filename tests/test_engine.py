@@ -40,3 +40,13 @@ def test_vintage():
     d.loc[len(d)]=['u','2020-03','2020-04-08',7.]
     assert replay(d,4).unemployment.iloc[2]==7.
 
+def test_data():
+    d=read()
+    r=replay(d)
+    assert len(d)==40 and len(r)==12
+    assert np.allclose(r.risk+r.reserve,1)
+    assert r.advance.count()==3 and r.contraction.sum()==2
+    assert r.stress.iloc[3]>.99
+    for bad in (d.iloc[1:],pd.concat([d,d]),d.assign(value=np.nan)):
+        with pytest.raises(ValueError):
+            replay(bad)
