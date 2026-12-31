@@ -2,7 +2,11 @@
 
 Replay a short panel of U.S. economic releases in publication order. A two-state Gaussian hidden Markov model updates the estimated probability of stress as data arrives. The model parameters are fixed for the exercise.
 
-[Implementation](engine.py) · [Tests](tests/test_engine.py) · [Specification](SPEC.md) · [Data sources](SOURCES.md) · [Screenshot](docs/light.png)
+[Implementation](engine.py) · [Tests](tests/test_engine.py) · [Specification](SPEC.md) · [Data sources](SOURCES.md) · [Screenshot](docs/light.png) · [CI runs](https://github.com/MohitDesabathina/macroquant/actions/workflows/ci.yml)
+
+[Regression test](https://github.com/MohitDesabathina/macroquant/blob/1b91729e523ccd5220da4b91cb2d0ee9f58d7b9f/tests/test_engine.py#L31) · Change a later release and check whether the earlier economic estimate stays unchanged.
+
+> **Project history.** Published on GitHub in December 2026. The commit history includes reconstructed milestones. [Development notes](STATUS.md) explain the dates and the scope of the tests.
 
 Pick a month to audit the releases and stress log odds exported with the replay. Each input contributes its Gaussian log likelihood in stress less its log likelihood in the normal state. The prior comes from the previous filtered state and transition probabilities. Only canonical ISO dates are accepted for chronology. Labels and GDP never enter these contributions.
 
@@ -19,7 +23,3 @@ Only save synthetic settings. Settings live in .runtime/scenario.db. Keep the lo
 Move the observation cutoff through 2020. Each record uses the tenth of the following month. See SOURCES.md. The growth bridge uses 2 + 1.5 times the 10Y–2Y spread deviation from 0.5 points minus six times the monthly unemployment change, set to zero at the first observation. Compare quarter-end bridge values only with advance releases known by the selected cutoff. December's advance arrives after the last scenario. Earlier signals remain frozen. The recession labels are retrospective. Default scenario flags one of two contraction months with three false alarms.
 
 Risk weight is cap times one minus filtered stress probability. Remaining weight is reserve. No asset returns, execution costs or profitability inference. This is an educational historical case.
-
-## Project history
-
-Some Git dates represent reconstructed portfolio milestones and may differ from actual development dates. [Development notes](STATUS.md) record local checks and limitations.
